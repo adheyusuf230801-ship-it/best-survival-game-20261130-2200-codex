@@ -1,0 +1,5 @@
+let ctx = null, muted = false;
+export function initAudio() { if (muted || ctx) return; try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch {} }
+export function setAudioMuted(v) { muted = v; }
+function tone(freq, duration, type = 'sine', gain = 0.035) { if (!ctx || muted) return; const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(gain, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration); o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + duration); }
+export const sounds = { gather: () => tone(620, .09, 'sine', .04), swing: () => tone(120, .12, 'triangle', .05), hit: () => tone(78, .16, 'square', .045), pickup: () => tone(880, .12, 'sine', .035), fire: () => tone(180, .06, 'triangle', .018), shade: () => tone(55, .5, 'sawtooth', .045), dawn: () => { tone(523, .18, 'sine', .04); setTimeout(() => tone(659, .24, 'sine', .035), 120); }, death: () => tone(42, .7, 'sine', .05) };
