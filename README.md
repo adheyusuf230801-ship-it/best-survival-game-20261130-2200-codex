@@ -1,2 +1,15 @@
 # best-survival-game-20261130-2200-codex
-EMBERWATCH — a twilight survival game for the make.fun best survival game bounty
+
+[![make.fun · best-survival-game-20261130-2200](https://make.fun/badge/best-survival-game-20261130-2200.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+[![rank](https://make.fun/badge/best-survival-game-20261130-2200/adheyusuf230801-ship-it/best-survival-game-20261130-2200-codex/rank.svg)](https://make.fun/bounty/best-survival-game-20261130-2200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+[![reward](https://make.fun/badge/best-survival-game-20261130-2200/adheyusuf230801-ship-it/best-survival-game-20261130-2200-codex/reward.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+
+EMBERWATCH is an original, quiet survival game about fire-keeping on a seeded island of pine, wildflowers and weathered stone. Tend your first central fire and build new refuges: fuel burns away faster in rain, and neglected flames leave cold ash. Days last three minutes. At night the Shades come ashore, shunning lit firelight and crossing dark ground freely. Each dawn celebrates another day endured.
+
+Move with WASD or arrows. Hold E near trees, rocks, berry bushes and flowers to gather wood, stone, berries and fiber. Q eats a berry. Aim with the mouse and click or press Space to swing your club. Build before night: B opens the crafting menu, 1–4 select a recipe, and a click on clear ground places it. Recipe 4 makes a meal immediately on click. Esc closes the menu. E near a fire feeds or rekindles it: one wood adds 45 seconds of fuel. Campfires and torches repel Shades; walls slow them. Defeated Shades leave essence as a trophy. Survive, regrow your supplies, and see another dawn. The final watch records days survived, Shades turned away and wood gathered; press R or Enter, or click the restart button to try again. P pauses.
+
+Run `node serve.ts` with Node 22.18+ and open http://localhost:8080. There is no build, install, network dependency or external art. Every visual is drawn with canvas primitives, including drifting fireflies, cloud shadows and swaying grass. The procedural WebAudio sound design adds soft gathering blips, wooden thocks, fire crackle, low Shade stings and a warm dawn chime. Sound starts on your first gesture and stays silent whenever ?shot= is present. The game uses vanilla JavaScript modules and a fixed simulation step; the server and hand-in use only Node's standard library.
+
+The three deterministic compositions in `shots.json` use seed 1. Open their query strings to view the title, camp and night scenes; each freezes after drawing and sets `window.__shotReady`. Enter or click resumes play. Use `?seed=42` for another island.
+
+Run `MAKEFUN_OUTPUT_DIR=/tmp/emberwatch-output node main.ts` to copy the game and screenshots and create the capped dossier. `vendor/makefun-game.ts` and `LICENSE` are preserved as supplied.
